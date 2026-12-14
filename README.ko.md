@@ -26,6 +26,12 @@
 
 설치한 뒤 Deskbar → Applications에서 **R WriteRoom**을 실행하거나, Tracker의 **Open with** 메뉴로 텍스트 파일을 여십시오.
 
+또는 명령 한 줄로 설치할 수도 있습니다. 아키텍처에 맞는 저장소를 알아서 고릅니다([설명](https://github.com/rainygirl/renkuos-rappmarket/blob/main/README.ko.md)):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rainygirl/renkuos-rappmarket/main/install.sh | sh -s -- rwriteroom
+```
+
 ## 라이선스
 
 MIT

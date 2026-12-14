@@ -26,6 +26,12 @@ Scrittura a schermo intero, senza distrazioni: lettere verdi e un cursore verde 
 
 Poi avvia **R WriteRoom** da Deskbar → Applications, oppure apri un file di testo con il menu **Open with** di Tracker.
 
+Oppure con un solo comando, che sceglie da sé il repository per l'architettura ([come funziona](https://github.com/rainygirl/renkuos-rappmarket/blob/main/README.it.md)):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rainygirl/renkuos-rappmarket/main/install.sh | sh -s -- rwriteroom
+```
+
 ## Licenza
 
 MIT

@@ -26,6 +26,12 @@ Full-screen, distraction-free writing: green letters and a green cursor on a bla
 
 Then start **R WriteRoom** from Deskbar → Applications, or open a text file with it from Tracker's **Open with** menu.
 
+Or with one command, which picks the repository for the architecture by itself ([how it works](https://github.com/rainygirl/renkuos-rappmarket#install-with-one-command)):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rainygirl/renkuos-rappmarket/main/install.sh | sh -s -- rwriteroom
+```
+
 ## License
 
 MIT

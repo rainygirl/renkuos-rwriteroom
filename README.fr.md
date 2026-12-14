@@ -26,6 +26,12 @@
 
 Lancez ensuite **R WriteRoom** depuis Deskbar → Applications, ou ouvrez un fichier texte avec le menu **Open with** de Tracker.
 
+Ou en une seule commande, qui choisit elle-même le dépôt de l'architecture ([comment ça marche](https://github.com/rainygirl/renkuos-rappmarket/blob/main/README.fr.md)) :
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rainygirl/renkuos-rappmarket/main/install.sh | sh -s -- rwriteroom
+```
+
 ## Licence
 
 MIT
