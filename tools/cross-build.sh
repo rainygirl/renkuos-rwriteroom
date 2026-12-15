@@ -4,13 +4,14 @@
 # run on Haiku itself.
 #
 #   tools/cross-build.sh arm64    container with a Haiku arm64 build tree
-#   tools/cross-build.sh x86      gcc2 hybrid's modern x86 compiler, on the
-#                                 build host that has an x86_gcc2h tree
+#   tools/cross-build.sh x86      gcc2 hybrid's modern x86 compiler, in the
+#                                 local container that has an x86_gcc2h tree
 #   tools/cross-build.sh x86_64   haiku/cross-compiler:x86_64-r1beta4 image
 #
 #   ARM64_CONTAINER   default haiku-builder
 #   ARM64_GENERATED   default /root/renku-arm64-work/generated.arm64
-#   X86_HOST          default the build Mac (ssh; Docker Desktop there)
+#   X86_HOST          unset: the container runs here; set to an ssh host to
+#                     use that machine's Docker instead
 #   X86_CONTAINER     default vaio-p-builder
 #   X86_GENERATED     default /vaio-p/work/generated.x86_gcc2h
 #   X86_VIA=image     build x86 here with haiku/cross-compiler:x86_gcc2h-r1beta4
@@ -121,9 +122,9 @@ x86)
 		file "$OUT/RWriteRoom"
 		exit 0
 	fi
-	# Runs on another machine over ssh, so the build steps travel as a script
-	# file inside the tar stream rather than through two layers of quoting.
-	HOST="${X86_HOST:-the build Mac}"
+	# The build steps travel as a script file inside the tar stream rather
+	# than through layers of quoting (they may also go over ssh).
+	HOST="${X86_HOST:-}"
 	CONTAINER="${X86_CONTAINER:-vaio-p-builder}"
 	GEN="${X86_GENERATED:-/vaio-p/work/generated.x86_gcc2h}"
 	P="$GEN/objects/haiku/x86_gcc2/packaging/packages_build/regular"
@@ -155,7 +156,11 @@ LIBS="-B\$S/develop/lib/x86/ -L\$S/develop/lib/x86 -L\$W/syslibs/develop/lib/x86
 $BUILD
 SCRIPT
 	( cd "$STAGE" && tar cf - src build.sh ) \
-		| ssh "$HOST" "/usr/local/bin/docker --context desktop-linux exec -i $CONTAINER sh -c 'W=/tmp/rwr-cross-\$\$; mkdir -p \$W && cd \$W && tar xf - && sh build.sh; rc=\$?; rm -rf \$W; exit \$rc'" \
+		| if [ -n "$HOST" ]; then
+			ssh "$HOST" "/usr/local/bin/docker --context desktop-linux exec -i $CONTAINER sh -c 'W=/tmp/rwr-cross-\$\$; mkdir -p \$W && cd \$W && tar xf - && sh build.sh; rc=\$?; rm -rf \$W; exit \$rc'"
+		else
+			docker exec -i "$CONTAINER" sh -c 'W=/tmp/rwr-cross-$$; mkdir -p $W && cd $W && tar xf - && sh build.sh; rc=$?; rm -rf $W; exit $rc'
+		fi \
 		| tar xf - -C "$OUT"
 	rm -rf "$STAGE"
 	;;
